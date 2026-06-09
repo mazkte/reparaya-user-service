@@ -1,0 +1,44 @@
+services:
+  user-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      secrets:
+        - maven_settings
+    image: reparaya/user-service:latest
+    container_name: reparaya-user-service
+    restart: unless-stopped
+    ports:
+      - "8084:8084"
+    environment:
+      DB_URL: ${DB_URL}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      KEYCLOAK_URL: http://reparaya-keycloak:8080
+      KEYCLOAK_REALM: reparaya
+      JAVA_OPTS: "-Xms256m -Xmx512m"
+      SPRING_PROFILES_ACTIVE: "dev"
+    networks:
+      - reparaya-net
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.user.rule=PathPrefix(`/api/users`)"
+      - "traefik.http.routers.user.entrypoints=web"
+      - "traefik.http.routers.user.middlewares=cors-headers,rate-limit"
+      - "traefik.http.services.user.loadbalancer.server.port=8084"
+      - "traefik.docker.network=reparaya-network"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8084/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+networks:
+  reparaya-net:
+    external: true
+    name: reparaya-network
+
+secrets:
+  maven_settings:
+    file: ${MAVEN_SETTINGS_PATH:-~/.m2/settings.xml}
