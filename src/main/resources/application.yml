@@ -13,6 +13,7 @@ spring:
     hikari:
       maximum-pool-size: 5
       connection-timeout: 30000
+      connection-init-sql: SET search_path TO users, public
 
   jpa:
     hibernate:
@@ -29,6 +30,14 @@ spring:
         jwt:
           issuer-uri: ${KEYCLOAK_URL}/realms/${KEYCLOAK_REALM}
           jwk-set-uri: ${KEYCLOAK_URL}/realms/${KEYCLOAK_REALM}/protocol/openid-connect/certs
+
+
+keycloak:
+  admin:
+    url: ${KEYCLOAK_URL}
+    realm: ${KEYCLOAK_REALM}
+    client-id: reparaya-services
+    client-secret: reparaya-services-secret-dev
 
 management:
   endpoints:

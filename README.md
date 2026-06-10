@@ -1,13 +1,13 @@
 # reparaya-user-service
 
-Microservicio de gestión de usuarios del sistema ReparaYa.
+Microservicio de gestión de users del sistema ReparaYa.
 Complementa la identidad gestionada por Keycloak con datos adicionales persistidos en PostgreSQL.
 
 ## Puerto: `8084`
 
 ## Responsabilidades
 
-- Registrar usuarios del sistema con su `keycloakId` como referencia
+- Registrar users del sistema con su `keycloakId` como referencia
 - Gestionar roles: AUTORIDAD, SUPERVISOR, EMPRESA, ADMIN
 - Controlar estado: ACTIVO, INACTIVO, SUSPENDIDO
 - Registrar último acceso
@@ -38,7 +38,7 @@ src/main/java/pe/edu/reparaya/user/
 | GET | `/api/users/{id}` | ADMIN, AUTORIDAD | Obtener por ID |
 | GET | `/api/users/keycloak/{id}` | ADMIN, AUTORIDAD | Obtener por Keycloak ID |
 | GET | `/api/users/by-role/{rol}` | ADMIN | Listar por rol |
-| POST | `/api/users` | ADMIN | Crear usuario |
+| POST | `/api/users` | ADMIN | Crear user |
 | PATCH | `/api/users/{id}` | ADMIN | Actualizar nombre |
 | PATCH | `/api/users/{id}/role` | ADMIN | Cambiar rol |
 | PATCH | `/api/users/{id}/status` | ADMIN | Cambiar estado |
